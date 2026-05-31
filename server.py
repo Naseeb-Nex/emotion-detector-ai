@@ -27,14 +27,9 @@ def emotion_detector_endpoint():
     if dominant_emotion is None:
         return "Invalid text! Please try again!"
 
-    # Format the response sentence exactly as required by the course rubric
-    response_msg = (
-        f"For the given statement, the system response is "
-        f"'anger': {response['anger']}, 'disgust': {response['disgust']}, "
-        f"'fear': {response['fear']}, 'joy': {response['joy']} and "
-        f"'sadness': {response['sadness']}. "
-        f"The dominant emotion is {dominant_emotion}."
-    )
+    # Format the response sentence to show only the dominant emotion and its score
+    dominant_score = response[dominant_emotion]
+    response_msg = f"The given text has been identified as {dominant_emotion.upper()} with a confidence score of {dominant_score}."
     return response_msg
 
 @app.route("/")
@@ -45,4 +40,4 @@ def render_index_page():
     return render_template("index.html")
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
+    app.run(host="0.0.0.0", port=5001)

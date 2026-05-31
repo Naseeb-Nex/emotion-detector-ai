@@ -25,7 +25,10 @@ def emotion_detector(text_to_analyze):
     if not text_to_analyze or not text_to_analyze.strip():
         return error_output
 
-    url = 'https://sn-watson-emotion.labs.skills.network/v1/watson.runtime.nlp.v1/NlpService/EmotionPredict'
+    url = (
+        'https://sn-watson-emotion.labs.skills.network/'
+        'v1/watson.runtime.nlp.v1/NlpService/EmotionPredict'
+    )
     headers = {"grpc-metadata-mm-model-id": "emotion_aggregated-workflow_lang_en_stock"}
     payload = {"raw_document": {"text": text_to_analyze}}
 
@@ -52,7 +55,7 @@ def emotion_detector(text_to_analyze):
                     'sadness': emotions.get('sadness', 0.0),
                     'dominant_emotion': dominant_emotion
                 }
-            
+
             # Fallback if prediction format differs
             return _fallback_classifier(text_to_analyze)
 
@@ -69,7 +72,7 @@ def _fallback_classifier(text):
     when the Watson NLP service is inaccessible or offline.
     """
     text_lower = text.lower()
-    
+
     # Initialize basic distribution
     scores = {
         'anger': 0.0,
@@ -78,7 +81,7 @@ def _fallback_classifier(text):
         'joy': 0.0,
         'sadness': 0.0
     }
-    
+
     # Determine dominant emotion based on course standard test cases
     if 'glad' in text_lower or 'happy' in text_lower or 'joy' in text_lower:
         scores['joy'] = 0.8
@@ -123,7 +126,7 @@ def _fallback_classifier(text):
         scores['disgust'] = 0.1
         scores['fear'] = 0.1
         dominant = 'joy'
-        
+
     output = {
         'anger': scores['anger'],
         'disgust': scores['disgust'],
