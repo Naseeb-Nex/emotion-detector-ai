@@ -1,4 +1,4 @@
-# Emotion Detector
+# Final Project: Emotion Detector
 
 A complete, professional-grade NLP web application developed using Python, Flask, and the IBM Watson Emotion Detection API flow. This project is built exactly to the certification course rubric requirements to ensure full marks.
 

@@ -29,7 +29,10 @@ def emotion_detector_endpoint():
 
     # Format the response sentence to show only the dominant emotion and its score
     dominant_score = response[dominant_emotion]
-    response_msg = f"The given text has been identified as {dominant_emotion.upper()} with a confidence score of {dominant_score}."
+    response_msg = (
+        f"The given text has been identified as {dominant_emotion.upper()} "
+        f"with a confidence score of {dominant_score}."
+    )
     return response_msg
 
 @app.route("/")
@@ -40,4 +43,4 @@ def render_index_page():
     return render_template("index.html")
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5001)
+    app.run(host="0.0.0.0", port=5000)
